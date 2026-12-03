@@ -16,6 +16,10 @@ We consider operator learning and FNO approaches to KPZ equation.
 
 A PINN is trained for solution to the Black-Scholes equation. 
 
+# Stochastic interpolants
+
+Add notebooks
+
 # Spiking neurals nets
 
 * [snn_mnist](snn_mnist.py): A first example training a spiking neural network.
@@ -30,26 +34,17 @@ A PINN is trained for solution to the Black-Scholes equation.
 
 * [Compiling models with tensorflow and torch](model_compilation_tensorflow_torch.py): Side-by-side example using `torch.compile` and `xla` for `tensorflow`.
 
-# Experiments with DNA Foundation models
-
-* A negative result: evaluating [effect of single nucleotide variants on exon retention](mfass_splicing_frozen_nucleotide_transformer) using Multiplexed Functional Assay of Splicing (MFASS) data: the frozen transformer offers no gain in performance.
-
-* [Fine tuning the Hyena DNA transformer](hyena_dna_fine_tuned_nontata_promoter) for recognizing non-TATA promoters. 
-
-# Stochastic interpolants
-
-Add notebooks
-
 # Omics 
 
 * Classifying [cortical layers using spatial transcriptomics data](spatial_transcriptomics_cortical_layers.ipynb)
 
 * Predicting [estrogen receptor status](bulk_rnaseq_estrogen_receptor_status_classifier.ipynb) from tumor expression using bulk RNA-Seq data.  
 
+# Experiments with DNA Foundation models
 
-Tryin to predict splicing changes using DNA foundation models.
+* A negative result: evaluating [effect of single nucleotide variants on exon retention](mfass_splicing_frozen_nucleotide_transformer) using Multiplexed Functional Assay of Splicing (MFASS) data: the frozen transformer offers no gain in performance.
 
-A single-nucleotide variant can c
+* [Fine tuning the Hyena DNA transformer](hyena_dna_fine_tuned_nontata_promoter) for recognizing non-TATA promoters. 
 
 
 
