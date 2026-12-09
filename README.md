@@ -1,4 +1,5 @@
 # Machine learning notebooks
+![work in progress](https://raw.githubusercontent.com/minorllama/ml-notebooks/refs/heads/main/assets/wip.svg)
 
 Experiments in machine learning for differential equations, genomics, particle physics, neural simulation, and 3D reconstruction. The notebooks are exploratory, independent examples rather than a single library or pipeline. Most generate figures and print evaluation metrics; several train models or download public data and pretrained weights.
 
