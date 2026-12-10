@@ -27,35 +27,29 @@ Open a notebook and run its cells in order. The command above installs a common 
 
 ## PDEs and operator learning
 
-| Experiment | What it explores |
-| --- | --- |
-| [Viscous Burgers and conditional diffusion](burgers_denoising_diffusion.ipynb) | Evaluates a periodic Burgers solution with the Cole–Hopf transform, then trains a conditional diffusion model to reconstruct missing high-frequency modes from low-pass snapshots. Its PINN section is a placeholder. |
-| [KPZ Fourier operator](kpz_operator_learning.ipynb) | Learns a pathwise terminal solution map for the periodic KPZ equation using Fourier ridge regression, with stochastic heat and Picard baselines. |
-| [KPZ Fourier neural operator](kpz_fourier_neural_operator.ipynb) | Trains a one-dimensional FNO for the same type of pathwise problem and compares it with simpler baselines on held-out trajectories. |
-| [Deep Ritz for p-Laplace](deep_ritz_p_laplace.ipynb) | Minimizes an energy functional for a nonlinear elliptic problem on the unit square and checks the solution and gradient against a manufactured solution. |
-| [Poisson GNN on irregular meshes](gnn_poisson_eqn_irregular_mesh.ipynb) | Trains a message-passing graph network on finite-element solutions of Poisson problems and compares predictions on irregular meshes. |
-| [Black–Scholes PINN](obligatory_blackscholes_pinn.ipynb) | Trains a physics-informed neural network for the Black–Scholes equation. This notebook calls `.cuda()` directly and requires a CUDA-enabled PyTorch setup unless edited. |
+- [Viscous Burgers and conditional diffusion](burgers_denoising_diffusion.ipynb): Evaluates a periodic Burgers solution with the Cole–Hopf transform, then trains a conditional diffusion model to reconstruct missing high-frequency modes from low-pass snapshots. Its PINN section is a placeholder.
+- [KPZ Fourier operator](kpz_operator_learning.ipynb): Learns a pathwise terminal solution map for the periodic KPZ equation using Fourier ridge regression, with stochastic heat and Picard baselines.
+- [KPZ Fourier neural operator](kpz_fourier_neural_operator.ipynb): Trains a one-dimensional FNO for the same type of pathwise problem and compares it with simpler baselines on held-out trajectories.
+- [Deep Ritz for p-Laplace](deep_ritz_p_laplace.ipynb): Minimizes an energy functional for a nonlinear elliptic problem on the unit square and checks the solution and gradient against a manufactured solution.
+- [Poisson GNN on irregular meshes](gnn_poisson_eqn_irregular_mesh.ipynb): Trains a message-passing graph network on finite-element solutions of Poisson problems and compares predictions on irregular meshes.
+- [Black–Scholes PINN](obligatory_blackscholes_pinn.ipynb): Trains a physics-informed neural network for the Black–Scholes equation. This notebook calls `.cuda()` directly and requires a CUDA-enabled PyTorch setup unless edited.
 
 [burgers.py](burgers.py) supplies periodic Burgers data and the Cole–Hopf solver; [diffusion.py](diffusion.py) contains the diffusion model and training helpers. [pinn.py](pinn.py) provides a separate Burgers PINN implementation; the notebook does not currently run it. The KPZ examples compare against a numerical solver at a particular discretization and parameter setting, not an exact solution or a demonstrated speedup.
 
 ## Genomics and transcriptomics
 
-| Experiment | What it explores |
-| --- | --- |
-| [Bulk RNA-seq and estrogen receptor status](bulk_rnaseq_estrogen_receptor_status_classifier.ipynb) | Compares an ESR1 marker with multigene classifiers on the SCAN-B cohort, using cross-validation and held-out patients. This evaluates within-cohort generalization. |
-| [Single-cell RNA-seq and immune cell identity](single_cell_rnaseq_kang_pbmc.ipynb) | Trains cell-type classifiers on untreated PBMCs and evaluates them on untreated and interferon-stimulated cells from held-out donors. |
-| [Spatial transcriptomics and cortical layers](spatial_transcriptomics_cortical_layers.ipynb) | Compares spot-only, neighborhood and graph-based predictors of cortical layers, with donor-level evaluation on the DLPFC Visium dataset. |
-| [MFASS and a frozen nucleotide transformer](mfass_splicing_frozen_nucleotide_transformer.ipynb) | Tests whether differences in frozen DNA-model embeddings improve prediction of variant effects on exon inclusion over simpler sequence/position features. The existing experiment reports a negative result for that comparison. |
-| [HyenaDNA and non-TATA promoters](hyena_dna_fine_tuned_nontata_promoter.ipynb) | Compares sequence-based baselines and pretrained features, then fine-tunes HyenaDNA on a promoter classification benchmark. |
+- [Bulk RNA-seq and estrogen receptor status](bulk_rnaseq_estrogen_receptor_status_classifier.ipynb): Compares an ESR1 marker with multigene classifiers on the SCAN-B cohort, using cross-validation and held-out patients. This evaluates within-cohort generalization.
+- [Single-cell RNA-seq and immune cell identity](single_cell_rnaseq_kang_pbmc.ipynb): Trains cell-type classifiers on untreated PBMCs and evaluates them on untreated and interferon-stimulated cells from held-out donors.
+- [Spatial transcriptomics and cortical layers](spatial_transcriptomics_cortical_layers.ipynb): Compares spot-only, neighborhood and graph-based predictors of cortical layers, with donor-level evaluation on the DLPFC Visium dataset.
+- [MFASS and a frozen nucleotide transformer](mfass_splicing_frozen_nucleotide_transformer.ipynb): Tests whether differences in frozen DNA-model embeddings improve prediction of variant effects on exon inclusion over simpler sequence/position features. The existing experiment reports a negative result for that comparison.
+- [HyenaDNA and non-TATA promoters](hyena_dna_fine_tuned_nontata_promoter.ipynb): Compares sequence-based baselines and pretrained features, then fine-tunes HyenaDNA on a promoter classification benchmark.
 
 The single-cell notebook defaults to `DATA_MODE = "kang"`, downloading the Kang PBMC GEO data to `data/kang_pbmc`; set it to `"synthetic"` for generated data. The bulk RNA-seq notebook defaults to `DATA_MODE = "scanb"` and downloads GEO data to `data/scanb`; it also offers `"synthetic"`. The spatial notebook defaults to `"visium"`, downloading data and annotations to `data/dlpfc_visium`; set `DATA_MODE = "synthetic"` for generated sections. The DNA notebooks download datasets and pretrained models, cache features in `mfass-cache` or `promoter-cache`, and write metrics, predictions and plots under `mfass-results` or `promoter-results`. See their configuration cells for smaller runs and other settings. Data downloads require network access and can be large; the notebooks specify their sources and revisions.
 
 ## Particle physics and geometric learning
 
-| Experiment | What it explores |
-| --- | --- |
-| [Symmetry-aware SUSY classifier](susy_classifier_geometric_deep_learning.ipynb) | Compares classifiers trained on raw, derived, and symmetry-aware event features from the UCI SUSY dataset, and checks rotation, pseudorapidity-shift, and lepton-exchange invariance. |
-| [Lorentz-equivariant particle graph](lorentz_equivariant_susy_graph.ipynb) | Trains a Lorentz-equivariant message-passing classifier on generated toy decay events and checks its invariance to boosts, rotations, and particle permutations. |
+- [Symmetry-aware SUSY classifier](susy_classifier_geometric_deep_learning.ipynb): Compares classifiers trained on raw, derived, and symmetry-aware event features from the UCI SUSY dataset, and checks rotation, pseudorapidity-shift, and lepton-exchange invariance.
+- [Lorentz-equivariant particle graph](lorentz_equivariant_susy_graph.ipynb): Trains a Lorentz-equivariant message-passing classifier on generated toy decay events and checks its invariance to boosts, rotations, and particle permutations.
 
 The SUSY classifier streams an initial subset of the public dataset or can read a local `SUSY.csv.gz` or `SUSY.csv` from the notebook directory or `data/`; the complete archive is large. The graph notebook generates its own toy events: the UCI SUSY table contains event-level features, not the particle four-vectors needed by the graph model. Its results are an architecture demonstration, not a detector-level SUSY analysis.
 
@@ -81,6 +75,8 @@ The script requires both TensorFlow and PyTorch. PyTorch's compiled CPU mode on 
 
 [Tiny NeRF from scratch](tiny_nerf.ipynb) renders a synthetic scene with known cameras and compares radiance fields with and without Fourier features on held-out views, using color and depth metrics. Set `QUICK_CHECK = True` for a short pipeline check; the default trains two models and writes generated artifacts locally.
 
-## License
+![author](https://raw.githubusercontent.com/minorllama/quantum_algorithms/refs/heads/main/static/author.svg)
 
-The repository is available under the [MIT License](LICENSE). Public datasets, pretrained models, and dependencies have their own terms.
+<p>
+  <a href="#what-im-looking-for"><img src="https://img.shields.io/badge/open_to-full--time_roles_%26_contracts-E36209?style=for-the-badge&labelColor=161B22" alt="Open to full-time roles and contracts"></a>
+</p>
