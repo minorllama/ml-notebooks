@@ -1,5 +1,7 @@
 # Machine learning notebooks
-![work in progress](https://raw.githubusercontent.com/minorllama/ml-notebooks/refs/heads/main/assets/wip.svg)
+<p>
+<a href="#wip"><img src="https://img.shields.io/badge/status-work_in_progress-ea7233?style=flat&labelColor=555555" alt="status:work in progress"></a>
+</p>
 
 Experiments in machine learning for differential equations, genomics, particle physics, neural simulation, and 3D reconstruction. The notebooks are exploratory, independent examples rather than a single library or pipeline. Most generate figures and print evaluation metrics; several train models or download public data and pretrained weights.
 
@@ -75,8 +77,8 @@ The script requires both TensorFlow and PyTorch. PyTorch's compiled CPU mode on 
 
 [Tiny NeRF from scratch](tiny_nerf.ipynb) renders a synthetic scene with known cameras and compares radiance fields with and without Fourier features on held-out views, using color and depth metrics. Set `QUICK_CHECK = True` for a short pipeline check; the default trains two models and writes generated artifacts locally.
 
-![author](https://raw.githubusercontent.com/minorllama/quantum_algorithms/refs/heads/main/static/author.svg)
+![authpr](https://raw.githubusercontent.com/minorllama/ml-notebooks/refs/heads/main/assets/author.svg)
 
 <p>
-  <a href="#what-im-looking-for"><img src="https://img.shields.io/badge/open_to-full--time_roles_%26_contracts-E36209?style=for-the-badge&labelColor=161B22" alt="Open to full-time roles and contracts"></a>
+  <a href="#what-im-looking-for"><img src="https://img.shields.io/badge/open_to-full--time_roles_%26_contracts-ea7233?style=flat&labelColor=555555" alt="Open to full-time roles and contracts"></a>
 </p>
