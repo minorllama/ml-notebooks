@@ -45,6 +45,7 @@ Open a notebook and run its cells in order. The command above installs a common 
 - [Spatial transcriptomics and cortical layers](spatial_transcriptomics_cortical_layers.ipynb): Compares spot-only, neighborhood and graph-based predictors of cortical layers, with donor-level evaluation on the DLPFC Visium dataset.
 - [MFASS and a frozen nucleotide transformer](mfass_splicing_frozen_nucleotide_transformer.ipynb): Tests whether differences in frozen DNA-model embeddings improve prediction of variant effects on exon inclusion over simpler sequence/position features. The existing experiment reports a negative result for that comparison.
 - [HyenaDNA and non-TATA promoters](hyena_dna_fine_tuned_nontata_promoter.ipynb): Compares sequence-based baselines and pretrained features, then fine-tunes HyenaDNA on a promoter classification benchmark.
+- [Tryptophan synthase fitness landscape](TrpB_search_epistasis.ipynb): Investigates sample-efficient protein engineering using an experimentally characterized fitness landscape comprising over 159,000 variants of tryptophan synthase (TrpB), implementing a Bayesian optimization framework for sequential protein sequence selection. The contribution of epistatic interactions is also explored. 
 
 The single-cell notebook defaults to `DATA_MODE = "kang"`, downloading the Kang PBMC GEO data to `data/kang_pbmc`; set it to `"synthetic"` for generated data. The bulk RNA-seq notebook defaults to `DATA_MODE = "scanb"` and downloads GEO data to `data/scanb`; it also offers `"synthetic"`. The spatial notebook defaults to `"visium"`, downloading data and annotations to `data/dlpfc_visium`; set `DATA_MODE = "synthetic"` for generated sections. The DNA notebooks download datasets and pretrained models, cache features in `mfass-cache` or `promoter-cache`, and write metrics, predictions and plots under `mfass-results` or `promoter-results`. See their configuration cells for smaller runs and other settings. Data downloads require network access and can be large; the notebooks specify their sources and revisions.
 
@@ -57,13 +58,13 @@ The SUSY classifier streams an initial subset of the public dataset or can read 
 
 ## Neural simulation
 
-- [snn_mnist.py](snn_mnist.py) trains a spiking classifier on scikit-learn's built-in **digits** dataset (8×8 images, despite the filename). Run `python snn_mnist.py`.
-- [scalefree.ipynb](scalefree.ipynb) explores synchronization in a scale-free network of leaky integrate-and-fire neurons using Nengo and NetworkX. For related Izhikevich and Kuramoto examples, see [Synchrony](https://github.com/CanadianNeuromorphicEngineeringWorkshop/Synchrony).
-- [tf_nengo_ensembl_example.py](tf_nengo_ensembl_example.py) trains a Nengo ensemble readout with Nengo-DL and TensorFlow. Follow its environment instructions before running `python tf_nengo_ensembl_example.py`.
+- [Spiking Nerual Nets and MNIST](snn_mnist.py): Trains a spiking classifier on scikit-learn's built-in **digits** dataset (8×8 images, despite the filename). Run `python snn_mnist.py`.
+- [Synchronization in scale-free networks](scalefree.ipynb): Explores synchronization in a scale-free network of leaky integrate-and-fire neurons using Nengo and NetworkX. For related Izhikevich and Kuramoto examples, see [Synchrony](https://github.com/CanadianNeuromorphicEngineeringWorkshop/Synchrony).
+- [Nengo ensemble readout training](tf_nengo_ensembl_example.py): Trains a Nengo ensemble readout with Nengo-DL and TensorFlow. Follow its environment instructions before running `python tf_nengo_ensembl_example.py`.
 
 ## Model compilation
 
-[model_compilation_tensorflow_torch.py](model_compilation_tensorflow_torch.py) trains equivalent small classifiers side by side in TensorFlow and PyTorch. It compares eager execution with TensorFlow graph execution and PyTorch compilation; `xla` additionally enables TensorFlow XLA. Both models start with the same weights and use the same synthetic data and training batches.
+[Comparison of model_compilation with tensorflow and pytorch](model_compilation_tensorflow_torch.py): Trains equivalent small classifiers side by side in TensorFlow and PyTorch. It compares eager execution with TensorFlow graph execution and PyTorch compilation; `xla` additionally enables TensorFlow XLA. Both models start with the same weights and use the same synthetic data and training batches.
 
 ```sh
 python model_compilation_tensorflow_torch.py eager
