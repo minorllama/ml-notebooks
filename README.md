@@ -1,9 +1,13 @@
-# Machine learning notebooks
+# Notebooks
 <p>
 <a href="#wip"><img src="https://img.shields.io/badge/status-work_in_progress-ea7233?style=flat&labelColor=555555" alt="status:work in progress"></a>
 </p>
 
 Experiments in machine learning for differential equations, genomics, particle physics, neural simulation, and 3D reconstruction. The notebooks are exploratory, independent examples rather than a single library or pipeline. Most generate figures and print evaluation metrics; several train models or download public data and pretrained weights.
+
+## Quantum algorithms
+
+For quantum algorithms, see the [directory](https://github.com/minorllama/ml-notebooks/tree/main/quantum_algorithms) and the [readme](https://github.com/minorllama/ml-notebooks/blob/main/quantum_algorithms/README.md)
 
 ## Getting started
 
