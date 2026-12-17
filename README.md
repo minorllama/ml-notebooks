@@ -83,5 +83,5 @@ The script requires both TensorFlow and PyTorch. PyTorch's compiled CPU mode on 
 [Tiny NeRF from scratch](tiny_nerf.ipynb) renders a synthetic scene with known cameras and compares radiance fields with and without Fourier features on held-out views, using color and depth metrics. Set `QUICK_CHECK = True` for a short pipeline check; the default trains two models and writes generated artifacts locally.
 
 <p>
-  <a href="#what-im-looking-for"><img src="https://img.shields.io/badge/minorllama-open_to_full--time_roles_%26_contracts-ea7233?style=flat&labelColor=555555%22%20alt=%22Open%20to%20full-time%20roles%20and%20contracts%22></a>
+  <a href="#what-im-looking-for"><img src="https://img.shields.io/badge/minorllama-open_to_full--time_roles_%26_contracts-ea7233?style=flat&labelColor=555555" alt="minorllama%3AOpen%20to%20full-time%20roles%20and%20contracts"></a>
 </p>
